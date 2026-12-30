@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Your account</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; padding: 20px; font: 17px/1.4 Specimen, sans-serif; color: #2a2233; background: #fff; }
+h1 { font-size: 26px; margin: 0 0 16px; }
+button { min-height: 46px; padding: 0 16px; font: inherit; font-weight: 700; color: inherit; background: #fff; border: 1px solid #2a2233; border-radius: 4px; }
+a { color: inherit; }
+#dialog { position: fixed; inset: 90px 20px auto; width: auto; margin: 0; padding: 20px; color: inherit; background: #fff; border: 0; border-radius: 6px; box-shadow: 0 0 0 100vmax #2a2233b3; }
+#dialog p { margin: 0 0 16px; }
+</style>
+</head>
+<body>
+<h1>Your account</h1>
+<p>You have been here since 2019.</p>
+<p><a href="#address">Change address</a></p>
+<button type="button" id="delete">Delete account</button>
+<p><a href="#help">Help</a></p>
+<dialog id="dialog" aria-label="Delete account">
+  <p>Really delete everything?</p>
+  <button type="button" id="keep">Keep it</button>
+</dialog>
+<script>
+  const dialog = document.querySelector("#dialog");
+  document.querySelector("#delete").onclick = () => dialog.showModal();
+  document.querySelector("#keep").onclick = () => dialog.close();
+</script>
+</body>
+</html>

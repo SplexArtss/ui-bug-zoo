@@ -1,0 +1,14 @@
+{
+  "title": "Fixed card height hides the last line",
+  "effect": "unreadable",
+  "size": [360, 460],
+  "try": "Find out when the second course begins.",
+  "happens": "All cards have the same fixed height so that they line up. The second title needs two lines, and the most important line of the card disappears below the edge.",
+  "repair": "The height becomes a minimum height. Short cards still line up, and a long one may grow.",
+  "origin": "A common pattern, rebuilt from memory. Not taken from a particular site.",
+  "author": "SplexArtss",
+  "proof": {
+    "probe": "text-visible",
+    "target": "#start"
+  }
+}

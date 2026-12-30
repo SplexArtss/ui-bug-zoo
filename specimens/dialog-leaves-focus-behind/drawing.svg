@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180">
+  <rect class="page" x="36" y="12" width="168" height="158" rx="4"/>
+  <path class="line" d="M52 32h60"/>
+  <rect class="page" x="82" y="44" width="106" height="58" rx="4"/>
+  <path class="line" d="M96 62h62"/>
+  <rect class="box" x="96" y="74" width="36" height="16" rx="4"/>
+  <rect class="box" x="56" y="126" width="48" height="24" rx="4"/>
+  <rect class="fault-edge" x="49" y="119" width="62" height="38" rx="7"/>
+  <rect class="box" x="142" y="121" width="48" height="34" rx="6"/>
+  <path class="mark" d="M154 138h20m-7-7 7 7-7 7M179 130v16"/>
+  <path class="mark" d="M137 138h-17m6-6-6 6 6 6"/>
+</svg>

@@ -1,0 +1,15 @@
+{
+  "title": "Icon buttons have no name",
+  "effect": "blocked",
+  "size": [360, 380],
+  "try": "Move through the three buttons with a screen reader.",
+  "happens": "The buttons contain only a drawing. A screen reader finds no text in them and just says \"button\", three times in a row.",
+  "repair": "Each button gets an aria-label that says what it does and to what.",
+  "origin": "A common pattern, rebuilt from memory. Not taken from a particular site.",
+  "author": "SplexArtss",
+  "proof": {
+    "probe": "has-name",
+    "target": "li:nth-child(2) button",
+    "name": "Delete Buy milk"
+  }
+}

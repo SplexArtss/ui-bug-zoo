@@ -1,0 +1,20 @@
+{
+  "title": "Sticky header covers the linked heading",
+  "effect": "lost",
+  "size": [360, 460],
+  "try": "Press Opening hours. Which section are you in?",
+  "happens": "The browser scrolls the heading to the very top of the window. The header is already there, so it lies on top of what you were looking for.",
+  "repair": "scroll-margin-top tells the browser to stop a little earlier, by the height of the header.",
+  "origin": "A common pattern, rebuilt from memory. Not taken from a particular site.",
+  "author": "SplexArtss",
+  "proof": {
+    "probe": "receives-click",
+    "steps": [
+      {
+        "click": "#jump"
+      }
+    ],
+    "target": "#hours",
+    "scroll": false
+  }
+}

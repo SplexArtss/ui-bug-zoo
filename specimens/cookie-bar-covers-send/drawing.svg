@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180">
+  <rect class="page" x="72" y="18" width="96" height="150" rx="4"/>
+  <path class="line" d="M86 36h40"/>
+  <rect class="box" x="86" y="48" width="68" height="16" rx="4"/>
+  <rect class="box" x="86" y="72" width="68" height="30" rx="4"/>
+  <rect class="box" x="86" y="116" width="44" height="22" rx="4"/>
+  <rect class="fault" x="72" y="126" width="96" height="42" rx="4"/>
+  <path class="on-fault" d="M86 142h50"/>
+</svg>

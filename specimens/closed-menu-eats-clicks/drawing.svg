@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180">
+  <rect class="page" x="52" y="18" width="136" height="150" rx="4"/>
+  <path class="title" d="M68 38h40"/>
+  <rect class="box" x="82" y="104" width="76" height="30" rx="5"/>
+  <rect class="fault-edge" x="68" y="54" width="104" height="98" rx="6"/>
+  <path class="page" d="M124 114v20l5-5 4 8 4-2-4-8h7z"/>
+</svg>

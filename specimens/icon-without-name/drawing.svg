@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180">
+  <path class="line" d="M50 46h76"/>
+  <rect class="box" x="160" y="31" width="30" height="30" rx="5"/>
+  <path class="mark" d="M169 40l12 12m0-12-12 12"/>
+  <path class="line" d="M50 86h66"/>
+  <rect class="fault-edge" x="160" y="71" width="30" height="30" rx="5"/>
+  <path class="mark" d="M169 80l12 12m0-12-12 12"/>
+  <path class="line" d="M50 126h56"/>
+  <rect class="box" x="160" y="111" width="30" height="30" rx="5"/>
+  <path class="mark" d="M169 120l12 12m0-12-12 12"/>
+</svg>

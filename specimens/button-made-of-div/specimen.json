@@ -1,0 +1,23 @@
+{
+  "title": "Clickable div ignores the keyboard",
+  "effect": "blocked",
+  "size": [360, 420],
+  "try": "Open the answer with the keyboard: Tab, then Enter.",
+  "happens": "It looks like a button, but it is a div. The Tab key walks past it, and screen readers read it out like ordinary text.",
+  "repair": "It becomes a real button. Keyboard, focus and the right announcement come with it for free.",
+  "origin": "A common pattern, rebuilt from memory. Not taken from a particular site.",
+  "author": "SplexArtss",
+  "proof": {
+    "probe": "ends-with",
+    "steps": [
+      {
+        "press": "Tab"
+      },
+      {
+        "press": "Enter"
+      }
+    ],
+    "target": "#answer",
+    "state": "visible"
+  }
+}

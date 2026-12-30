@@ -1,0 +1,20 @@
+{
+  "title": "Closed menu still catches clicks",
+  "effect": "blocked",
+  "size": [360, 480],
+  "try": "Press Add to basket.",
+  "happens": "The menu is closed, but only its opacity went to zero. It still lies on the whole page like a pane of glass and takes the click.",
+  "repair": "The closed menu also gets visibility: hidden. That takes it out of the way of the pointer, the Tab key and screen readers.",
+  "origin": "A common pattern, rebuilt from memory. Not taken from a particular site.",
+  "author": "SplexArtss",
+  "proof": {
+    "probe": "ends-with",
+    "steps": [
+      {
+        "click": "#add"
+      }
+    ],
+    "target": "#added",
+    "state": "visible"
+  }
+}

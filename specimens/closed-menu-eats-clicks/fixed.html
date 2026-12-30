@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Enamel mug</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font: 17px/1.4 Specimen, sans-serif; color: #15233b; background: #f3f6fb; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; background: #fff; }
+main { padding: 20px; }
+.mug { height: 150px; border-radius: 6px; background: linear-gradient(#2f62b5 0 84%, #15233b 84%); }
+h1 { font-size: 26px; margin: 18px 0 4px; }
+button { min-height: 44px; padding: 0 18px; font: inherit; font-weight: 700; border: 1px solid #15233b; border-radius: 4px; background: #fff; color: inherit; }
+#add { color: #fff; background: #15233b; }
+.menu { position: fixed; inset: 0; z-index: 2; padding: 20px; color: #fff; background: #15233b; }
+.menu a { display: block; padding: 10px 0; color: inherit; font-size: 22px; }
+.menu.closed {
+  opacity: 0;
+  visibility: hidden;
+}
+</style>
+</head>
+<body>
+<header><strong>Tin &amp; Co</strong> <button type="button" id="open">Menu</button></header>
+<main>
+  <div class="mug"></div>
+  <h1>Enamel mug</h1>
+  <p>Holds 350 ml and survives a fall.</p>
+  <button type="button" id="add">Add to basket</button>
+  <span id="added" role="status" hidden>It is in your basket.</span>
+</main>
+<nav class="menu closed" id="menu" aria-label="Main">
+  <a href="#mugs">Mugs</a> <a href="#plates">Plates</a>
+  <button type="button" id="close">Close</button>
+</nav>
+<script>
+  const menu = document.querySelector("#menu");
+  document.querySelector("#open").onclick = () => menu.classList.remove("closed");
+  document.querySelector("#close").onclick = () => menu.classList.add("closed");
+  document.querySelector("#add").onclick = () => (document.querySelector("#added").hidden = false);
+</script>
+</body>
+</html>

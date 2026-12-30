@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Book a table</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 20px;
+  font: 17px/1.4 Specimen, sans-serif;
+  color: #2b1d16;
+  background: #fff;
+}
+h1 { font-size: 26px; margin: 0 0 16px; }
+label { display: block; margin-bottom: 14px; font-weight: 700; }
+input, textarea { display: block; width: 100%; margin-top: 4px; padding: 10px; font: inherit; border: 1px solid #8a7468; border-radius: 4px; }
+textarea { height: 230px; }
+button { min-height: 46px; padding: 0 22px; font: inherit; font-weight: 700; color: #fff; background: #a3341f; border: 0; border-radius: 4px; }
+.cookies { position: fixed; inset: auto 0 0; height: 116px; padding: 14px 20px; color: #fff; background: #2b1d16; }
+.cookies p { margin: 0 0 8px; }
+.cookies button { min-height: 40px; color: #2b1d16; background: #fff; }
+</style>
+</head>
+<body>
+<h1>Book a table</h1>
+<form>
+  <label>Name <input autocomplete="off"></label>
+  <label>How many of you? <input inputmode="numeric" autocomplete="off"></label>
+  <label>Anything we should know? <textarea></textarea></label>
+  <button id="send" type="button">Send</button> <span id="sent" role="status"></span>
+</form>
+<div class="cookies" id="cookies">
+  <p>We would like to use cookies.</p>
+  <button type="button" id="agree">Agree</button>
+</div>
+<script>
+  document.querySelector("#send").onclick = () => (document.querySelector("#sent").textContent = "Thank you, see you soon.");
+  document.querySelector("#agree").onclick = () => document.querySelector("#cookies").remove();
+</script>
+</body>
+</html>

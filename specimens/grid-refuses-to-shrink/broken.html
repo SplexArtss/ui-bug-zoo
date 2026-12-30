@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Set up the printer</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; padding: 20px; font: 17px/1.45 Specimen, sans-serif; color: #0f2a33; background: #fff; }
+main {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+h1, p { margin: 0 0 14px; }
+h1 { font-size: 26px; }
+pre { margin: 0 0 14px; padding: 14px; overflow-x: auto; color: #d9f1f5; background: #0f2a33; border-radius: 4px; font-size: 15px; }
+</style>
+</head>
+<body>
+<main>
+  <section>
+  <h1>Set up the printer</h1>
+  <p>Connect the printer with the cable first. Then open a terminal and run this one line. It takes about a minute.</p>
+  <pre tabindex="0">printer add --name hallway --address 192.0.2.14 --paper a4 --both-sides --default</pre>
+  <p>The printer hums twice when it is ready.</p>
+  </section>
+</main>
+</body>
+</html>

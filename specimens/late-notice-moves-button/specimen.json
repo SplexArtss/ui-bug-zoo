@@ -1,0 +1,14 @@
+{
+  "title": "Late notice shifts the button",
+  "effect": "blocked",
+  "size": [360, 420],
+  "try": "Press Reset, then press Pay quickly.",
+  "happens": "A notice arrives a moment after the page. It squeezes in at the top and pushes everything down, and your finger lands on something else.",
+  "repair": "The place for the notice is there from the beginning. When it arrives, it fills a gap instead of making one.",
+  "origin": "A common pattern, rebuilt from memory. Not taken from a particular site.",
+  "author": "SplexArtss",
+  "proof": {
+    "probe": "stays-put",
+    "target": "#pay"
+  }
+}

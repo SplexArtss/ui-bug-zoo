@@ -1,0 +1,13 @@
+{
+  "title": "Code block stretches the grid column",
+  "effect": "lost",
+  "size": [360, 460],
+  "try": "Read the text without scrolling sideways.",
+  "happens": "The code box is allowed to scroll, but it never does. It sits inside a grid column of 1fr, which will not get narrower than its content. The long line stretches the column and all the text with it.",
+  "repair": "minmax(0, 1fr) lets the column shrink. Now the box scrolls and the page stands still.",
+  "origin": "A common pattern, rebuilt from memory. Not taken from a particular site.",
+  "author": "SplexArtss",
+  "proof": {
+    "probe": "fits-width"
+  }
+}

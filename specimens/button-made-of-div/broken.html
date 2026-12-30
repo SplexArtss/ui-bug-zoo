@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Questions about the pool</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; padding: 20px; font: 17px/1.4 Specimen, sans-serif; color: #06304a; background: #d8f0f7; }
+h1 { font-size: 26px; margin: 0 0 16px; }
+.question { display: block; width: 100%; padding: 14px 16px; font: inherit; font-weight: 700; text-align: left; color: #fff; background: #06607f; border: 0; border-radius: 4px; cursor: pointer; }
+.question:focus-visible { outline: 3px solid #06304a; outline-offset: 3px; }
+#answer { margin: 0; padding: 14px 16px; background: #fff; }
+</style>
+</head>
+<body>
+<h1>Questions about the pool</h1>
+<div class="question" id="question">Can I bring my dog?</div>
+<p id="answer" hidden>Only on the last Sunday in September, before the water is let out.</p>
+<script>
+  document.querySelector("#question").onclick = () => {
+    const answer = document.querySelector("#answer");
+    answer.hidden = !answer.hidden;
+  };
+</script>
+</body>
+</html>

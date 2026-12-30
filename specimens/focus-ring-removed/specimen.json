@@ -1,0 +1,14 @@
+{
+  "title": "Focus outline removed",
+  "effect": "lost",
+  "size": [360, 420],
+  "try": "Click into the page, then press Tab a few times. Which button are you on?",
+  "happens": "The outline around focused buttons was removed for looks. Without a mouse, nobody can tell which button Enter will press.",
+  "repair": "The ring comes back with :focus-visible. It shows up for the keyboard and usually stays away after a mouse click.",
+  "origin": "A common pattern, rebuilt from memory. Not taken from a particular site.",
+  "author": "SplexArtss",
+  "proof": {
+    "probe": "focus-visible",
+    "target": "#delete"
+  }
+}

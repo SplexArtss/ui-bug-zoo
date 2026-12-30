@@ -1,0 +1,14 @@
+{
+  "title": "Cookie bar covers the submit button",
+  "effect": "blocked",
+  "size": [360, 560],
+  "try": "Scroll to the end of the form and press Send.",
+  "happens": "The page ends exactly where the bar begins to cover it. There is nothing left to scroll, so the button stays out of reach until you agree to the cookies.",
+  "repair": "The page gets as much room at its end as the bar takes up. Now the last thing on the page can always be scrolled above it.",
+  "origin": "A common pattern, rebuilt from memory. Not taken from a particular site.",
+  "author": "SplexArtss",
+  "proof": {
+    "probe": "receives-click",
+    "target": "#send"
+  }
+}

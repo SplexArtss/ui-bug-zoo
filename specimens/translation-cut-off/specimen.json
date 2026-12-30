@@ -1,0 +1,14 @@
+{
+  "title": "Button text is cut off after translation",
+  "effect": "unreadable",
+  "size": [360, 400],
+  "try": "Read what the second button does.",
+  "happens": "The button got a fixed width when it said \"Cancel plan\". In German the text is twice as long, and what does not fit is cut off without a sign.",
+  "repair": "The button has a minimum width instead of a fixed one, and its text may wrap. It grows with the language.",
+  "origin": "A common pattern, rebuilt from memory. Not taken from a particular site.",
+  "author": "SplexArtss",
+  "proof": {
+    "probe": "text-visible",
+    "target": "#cancel"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "title": "Long URL makes the page scroll sideways",
+  "effect": "lost",
+  "size": [360, 440],
+  "try": "Swipe or scroll the page sideways.",
+  "happens": "This web address has a long part without a space, slash or hyphen, so the browser finds no place to break it. It sticks out on the right, and on a phone the whole page slides around.",
+  "repair": "overflow-wrap: anywhere allows a break inside a word when there is no other way.",
+  "origin": "A common pattern, rebuilt from memory. Not taken from a particular site.",
+  "author": "SplexArtss",
+  "proof": {
+    "probe": "fits-width"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "title": "Dialog opens without moving the focus",
+  "effect": "lost",
+  "size": [360, 420],
+  "try": "Press Delete account, then use Tab to reach Keep it.",
+  "happens": "The dialog is only a box drawn on top. The keyboard is still on the page behind it, and a screen reader may not notice that anything happened.",
+  "repair": "A real dialog element, opened with showModal(). The browser moves the focus in, blocks the page behind it and closes it with Escape.",
+  "origin": "A common pattern, rebuilt from memory. Not taken from a particular site.",
+  "author": "SplexArtss",
+  "proof": {
+    "probe": "ends-with",
+    "steps": [
+      {
+        "click": "#delete"
+      }
+    ],
+    "target": "#dialog",
+    "state": "focus-inside"
+  }
+}

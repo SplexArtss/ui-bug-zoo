@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180">
+  <rect class="box" x="48" y="66" width="100" height="48" rx="6"/>
+  <path class="line" d="M64 90h84"/>
+  <path class="fault-line" d="M148 90h46"/>
+</svg>
