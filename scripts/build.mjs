@@ -3,7 +3,7 @@
 //   node scripts/build.mjs --serve    builds again whenever you load a page
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
-import { extname, join } from "node:path";
+import { extname, join, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 import { EFFECTS, ROOT, diff, enclose, fontData, load, names } from "./specimens.mjs";
 
@@ -165,22 +165,34 @@ async function buildNow() {
 
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".txt": "text/plain" };
 
+/** The gallery on this computer. Builds again for every page, and hands out nothing but dist/. */
+export function serve(port) {
+  const server = createServer(async (request, response) => {
+    const answer = (status, text) => response.writeHead(status, { "content-type": "text/plain; charset=utf-8" }).end(text);
+    // Another website could point its own name at this computer
+    if (!/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(request.headers.host ?? "")) return answer(403, "Only for this computer.");
+    try {
+      let path = decodeURIComponent(new URL(request.url, "http://localhost").pathname);
+      if (path.endsWith("/")) path += "index.html";
+      const file = resolve(DIST, "." + path); // "..%2f" is only visible after decoding
+      if (!file.startsWith(DIST + sep)) return answer(404, "Not here.");
+      if (path.endsWith(".html")) await build();
+      else await last.catch(() => {});
+      const body = await readFile(file);
+      response.writeHead(200, { "content-type": TYPES[extname(path)] ?? "application/octet-stream", "cache-control": "no-store" }).end(body);
+    } catch (error) {
+      if (error instanceof URIError || error.code === "ERR_INVALID_URL") answer(400, "This address is not valid.");
+      else if (["ENOENT", "EISDIR"].includes(error.code)) answer(404, "Not here.");
+      else answer(500, error.message);
+    }
+  });
+  return new Promise((done, fail) => server.once("error", fail).listen(port, "127.0.0.1", () => done(server)));
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   console.log(`Built dist/ with ${await build()} specimens.`);
   if (process.argv.includes("--serve")) {
-    const port = Number(process.env.PORT) || 4173;
-    createServer(async (request, response) => {
-      let path = decodeURIComponent(new URL(request.url, "http://localhost").pathname);
-      if (path.endsWith("/")) path += "index.html";
-      try {
-        if (path.endsWith(".html")) await build();
-        else await last.catch(() => {});
-        const body = await readFile(join(DIST, path)); // join() keeps ".." inside, URL has resolved it already
-        response.writeHead(200, { "content-type": TYPES[extname(path)] ?? "application/octet-stream", "cache-control": "no-store" }).end(body);
-      } catch (error) {
-        const missing = error.code === "ENOENT";
-        response.writeHead(missing ? 404 : 500, { "content-type": "text/plain; charset=utf-8" }).end(missing ? "Not here." : error.message);
-      }
-    }).listen(port, "127.0.0.1", () => console.log(`Open http://localhost:${port}`));
+    const server = await serve(Number(process.env.PORT) || 4173);
+    console.log(`Open http://localhost:${server.address().port}`);
   }
 }

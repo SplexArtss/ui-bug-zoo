@@ -1,10 +1,11 @@
 // Opens the finished gallery from disk and uses it like a visitor.
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
+import { get } from "node:http";
 import { join } from "node:path";
 import { after, before, test } from "node:test";
 import { pathToFileURL } from "node:url";
-import { build } from "../scripts/build.mjs";
+import { build, serve } from "../scripts/build.mjs";
 import { each, openBrowser } from "../scripts/check.mjs";
 import { ROOT, names } from "../scripts/specimens.mjs";
 
@@ -65,6 +66,22 @@ test("shared links show a picture", async () => {
   const picture = await readFile(join(ROOT, "dist/preview.png"));
   assert.deepEqual([picture.readUInt32BE(16), picture.readUInt32BE(20)], [1200, 630]);
   for (const path of pages) assert.match(await readFile(join(ROOT, "dist", path), "utf8"), /og:image" content="https:[^"]+\/preview\.png"/);
+});
+
+test("the local server hands out the gallery and nothing else", async () => {
+  const server = await serve(0);
+  const { port } = server.address();
+  const status = (path, host = `localhost:${port}`) =>
+    new Promise((done, fail) => get({ host: "127.0.0.1", port, path, headers: { host }, agent: false }, (r) => (r.resume(), done(r.statusCode))).on("error", fail));
+  try {
+    assert.equal(await status("/"), 200);
+    assert.equal(await status("/style.css"), 200);
+    for (const path of ["/..%2fpackage.json", "/..%5cpackage.json", "/bugs/..%2f..%2fpackage.json", "/%2e%2e%2fpackage.json", "/bugs"]) assert.equal(await status(path), 404, path);
+    assert.equal(await status("/%"), 400);
+    assert.equal(await status("/", "example.com"), 403);
+  } finally {
+    server.close();
+  }
 });
 
 test("a link inside the frame stays inside the frame", async () => {
