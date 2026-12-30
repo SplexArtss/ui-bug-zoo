@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Your trips</title>
+<style>
+* { box-sizing: border-box; }
+html { scrollbar-width: none; }
+body { margin: 0; padding: 20px; font: 17px/1.4 Specimen, sans-serif; color: #10312b; background: #e4f1ec; }
+h1 { font-size: 26px; margin: 0 0 14px; }
+h2 { font-size: 20px; margin: 0 0 8px; }
+p { margin: 0 0 14px; }
+button { min-height: 46px; padding: 0 16px; font: inherit; font-weight: 700; color: inherit; background: #fff; border: 1px solid #10312b; border-radius: 4px; }
+ul { margin: 14px 0 0; padding: 0; list-style: none; }
+li { margin-bottom: 10px; padding: 18px 16px; background: #fff; border-radius: 6px; }
+dialog { width: 290px; padding: 20px; color: inherit; background: #fff; border: 0; border-radius: 6px; }
+dialog::backdrop { background: #10312b80; }
+</style>
+</head>
+<body>
+<h1 id="top">Your trips</h1>
+<button type="button" id="open">Next trip: Lisbon</button>
+<ul>
+  <li>Bergen, May</li>
+  <li>Ghent, March</li>
+  <li>Turin, October</li>
+  <li>Porto, June</li>
+  <li>Graz, April</li>
+  <li>Malmö, January</li>
+  <li>Split, August</li>
+  <li>Brno, February</li>
+</ul>
+<dialog id="trip" aria-labelledby="trip-title">
+  <h2 id="trip-title">Lisbon</h2>
+  <p>Friday at 9:40, two seats by the window.</p>
+  <button type="button" id="cancel">Cancel trip</button>
+  <button type="button" id="done">Close</button>
+</dialog>
+<dialog id="sure" aria-labelledby="sure-title">
+  <h2 id="sure-title">Really cancel Lisbon?</h2>
+  <button type="button" id="keep">Keep it</button>
+</dialog>
+<script>
+  const find = (id) => document.getElementById(id);
+  const open = (dialog) => {
+    dialog.showModal();
+    document.body.style.overflow = "hidden";
+  };
+  find("open").onclick = () => open(find("trip"));
+  find("cancel").onclick = () => open(find("sure"));
+  find("done").onclick = () => find("trip").close();
+  find("keep").onclick = () => find("sure").close();
+  for (const dialog of document.querySelectorAll("dialog"))
+    dialog.onclose = () => {
+      if (document.querySelector("dialog[open]")) return;
+      document.body.style.overflow = "";
+    };
+</script>
+</body>
+</html>

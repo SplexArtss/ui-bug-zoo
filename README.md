@@ -14,7 +14,7 @@ Every bug is a small page that you can try, next to the same page with the fix. 
 | Icon buttons have no name | | Dialog opens without moving the focus |
 | Late notice shifts the button | | Sticky header covers the linked heading |
 
-These 12 are common patterns, rebuilt from memory. From here on, bugs that somebody really met are the ones we want.
+These 12 are common patterns, rebuilt from memory. From here on, bugs that somebody really met are the ones we want. The first of those is [a dialog that unlocks the page behind another one](specimens/second-dialog-unlocks-page).
 
 ## Look around
 

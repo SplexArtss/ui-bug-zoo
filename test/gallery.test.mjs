@@ -28,7 +28,7 @@ test("every page works on a phone and on a desk, without errors", async () => {
     page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
     await page.goto(address(path));
     if (path === "index.html") {
-      assert.equal(await page.locator(".bugs a").count(), pages.length - 1);
+      assert.equal(await page.locator(".bugs li:not(.invite) a").count(), pages.length - 1);
       assert.equal(await page.locator(".bugs svg").count(), pages.length - 1);
       assert.ok((await page.evaluate(() => document.documentElement.scrollWidth)) <= width, `${path} is too wide at ${width}`);
       assert.deepEqual(errors, [], path);

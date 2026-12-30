@@ -1,0 +1,37 @@
+{
+  "title": "Closing one dialog unlocks the page behind another",
+  "effect": "lost",
+  "size": [
+    360,
+    480
+  ],
+  "try": "Open Lisbon, press Cancel trip, then Keep it. Now scroll beside the dialog.",
+  "happens": "Each dialog locks the page when it opens and unlocks it when it closes. The small dialog does not notice that the large one is still open, so the page behind it moves again and people lose their place.",
+  "repair": "Before unlocking, the page checks whether another dialog is still open. Only the last one unlocks it.",
+  "origin": "A library of interface components. Somebody had reported it there, and it still happened in the newest version in December 2026.",
+  "author": "SplexArtss",
+  "proof": {
+    "probe": "stays-put",
+    "target": "#top",
+    "steps": [
+      {
+        "click": "#open"
+      },
+      {
+        "click": "#cancel"
+      },
+      {
+        "click": "#keep"
+      },
+      {
+        "wait": 200
+      },
+      {
+        "press": "PageDown"
+      },
+      {
+        "wait": 600
+      }
+    ]
+  }
+}

@@ -129,14 +129,16 @@ ${await compare(specimen)}
 function frontPage(specimens) {
   const entry = ({ name, info, drawing }) => `
   <li><a href="bugs/${name}.html"><span class="drawing" aria-hidden="true">${(drawing ?? BLANK).trim()}</span>${esc(info.title)}</a></li>`;
+  // The invitation takes what the last row has left, in three columns and in two
+  const rest = (columns) => columns - (specimens.length % columns);
   return layout({
     title: "UI Bug Zoo: interface bugs you can try, with their fixes",
     about: "Common interface bugs as small live pages, each with the fixed version and the lines that changed. Every pair is tested in a real browser.",
     body: `<main>
 <h1 class="front">Interface bugs you can try, and the lines that fix them</h1>
 <ul class="bugs">${specimens.map(entry).join("")}
+  <li class="invite" style="--three:${rest(3)};--two:${rest(2)}"><a href="${REPO}/blob/main/CONTRIBUTING.md"><strong>Add a bug you have met</strong> Three small files are enough, and you can write them on the GitHub website.</a></li>
 </ul>
-<a class="invite" href="${REPO}/blob/main/CONTRIBUTING.md"><strong>Add a bug you have met</strong> Three small files are enough, and you can write them on the GitHub website.</a>
 </main>`,
   });
 }
