@@ -34,9 +34,11 @@ button { min-height: 44px; padding: 0 18px; font: inherit; font-weight: 700; bor
   <button type="button" id="close">Close</button>
 </nav>
 <script>
-  const menu = document.querySelector("#menu");
-  document.querySelector("#open").onclick = () => menu.classList.remove("closed");
-  document.querySelector("#close").onclick = () => menu.classList.add("closed");
+  const menu = document.querySelector("#menu"), opener = document.querySelector("#open"), closer = document.querySelector("#close");
+  const close = () => { menu.classList.add("closed"); opener.focus(); };
+  opener.onclick = () => { menu.classList.remove("closed"); closer.focus(); };
+  closer.onclick = close;
+  menu.onkeydown = (event) => { if (event.key === "Escape") close(); };
   document.querySelector("#add").onclick = () => (document.querySelector("#added").hidden = false);
 </script>
 </body>
